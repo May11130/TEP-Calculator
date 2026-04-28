@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TEP Calculator</title>
+
+<style>
+body { font-family: Arial; padding: 30px; background:#f4f6f8;}
+.container { background:white; padding:20px; border-radius:10px; max-width:500px; margin:auto;}
+input, select, button { width:100%; padding:10px; margin:8px 0;}
+button { background:#007bff; color:white; border:none;}
+.result { margin-top:15px; font-weight:bold;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>TEP Calculator</h2>
+
+<label>Simple</label>
+<input id="simple" type="number" value="0">
+
+<label>Medium</label>
+<input id="medium" type="number" value="0">
+
+<label>Complex</label>
+<input id="complex" type="number" value="0">
+
+<label>Cycles (Arabic / English / iOS / Android)</label>
+<input id="cycles" type="number" value="1">
+
+<label>Regression</label>
+<select id="impact">
+  <option value="0">None</option>
+  <option value="7">Small</option>
+  <option value="15">Medium</option>
+  <option value="25">Large</option>
+</select>
+
+<button onclick="calc()">Calculate</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+function calc() {
+
+  let s = Number(document.getElementById("simple").value) || 0;
+  let m = Number(document.getElementById("medium").value) || 0;
+  let c = Number(document.getElementById("complex").value) || 0;
+  let cycles = Number(document.getElementById("cycles").value) || 1;
+  let impact = Number(document.getElementById("impact").value);
+
+  //  total test cases
+  let totalCases = s + m + c;
+
+  //  design (0.5 لكل test case)
+  let design = totalCases * 0.5;
+
+  //  execution مع cycles
+  let execution = ((s*0.5) + (m*1) + (c*2)) * cycles;
+
+  //  retest 25%
+  let retest = execution * 0.25;
+
+  //  total بدون design
+  let total = execution + retest + impact;
+
+  //نطبع كل شي 
+  document.getElementById("result").innerText =
+    "Execution = " + execution +
+    "\nRetest (25%) = " + retest +
+    "\nRegression = " + impact +
+    "\n------------------------" +
+    "\nTotal (without design) = " + total +
+    "\nDesign (separate) = " + design;
+}
+</script>
+
+<div style="text-align:center; margin-top:30px; color:#888; font-size:12px;">
+  — Done by Mayan —
+</div>
+</body>
+</html>
